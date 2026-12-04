@@ -13,7 +13,10 @@
       "bundleIdentifier": "com.kearn.hadata",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
-        "CFBundleLocalizations": ["he", "en"]
+        "CFBundleLocalizations": [
+          "he",
+          "en"
+        ]
       }
     },
     "android": {
@@ -44,19 +47,36 @@
         "expo-localization",
         {
           "supportedLocales": {
-            "ios": ["he", "en"],
-            "android": ["he", "en"]
+            "ios": [
+              "he",
+              "en"
+            ],
+            "android": [
+              "he",
+              "en"
+            ]
           }
         }
       ],
       "expo-font"
     ],
     "extra": {
-      "supportsRTL": true
+      "supportsRTL": true,
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "d5025fdf-6e89-4b9e-a3a4-312cd44a88a5"
+      }
     },
     "owner": "kearn",
     "runtimeVersion": {
       "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/d5025fdf-6e89-4b9e-a3a4-312cd44a88a5"
     }
   }
 }
