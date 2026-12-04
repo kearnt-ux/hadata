@@ -1,5 +1,4 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { getLocales } from 'expo-localization';
 import * as Updates from 'expo-updates';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
@@ -9,11 +8,12 @@ import en from './en';
 import he from './he';
 
 export type Lang = 'he' | 'en';
-const KEY = 'hadata.lang';
+// v2: test builds start in Hebrew for everyone (Kearn, Dec 4 2026); the English switch still works.
+const KEY = 'hadata.lang.v2';
 
-function deviceLang(): Lang {
-  const code = getLocales()[0]?.languageCode ?? 'he';
-  return code === 'he' || code === 'iw' ? 'he' : 'en';
+/** Default language: Hebrew, whatever the phone's language is. */
+function defaultLang(): Lang {
+  return 'he';
 }
 
 /** Make the native layout direction match the language. Returns true if a reload was triggered. */
@@ -45,7 +45,7 @@ export async function initI18n(): Promise<Lang> {
   try {
     stored = await AsyncStorage.getItem(KEY);
   } catch {}
-  const lang: Lang = stored === 'he' || stored === 'en' ? stored : deviceLang();
+  const lang: Lang = stored === 'he' || stored === 'en' ? stored : defaultLang();
   await i18n.use(initReactI18next).init({ // eslint-disable-line import/no-named-as-default-member
     resources: { he: { translation: he }, en: { translation: en } },
     lng: lang,

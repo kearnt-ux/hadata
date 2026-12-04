@@ -3,6 +3,17 @@ import type he from './he';
 const en: typeof he = {
   appName: 'Hadata',
   tagline: 'You are the Prime Minister. Stop the hadata.',
+  crawl: {
+    chapter: 'Chapter I: The Warning',
+    title: 'HADATA',
+    body: [
+      'In a small country by the sea, something is starting to creep in.',
+      'Outside money buys influence. Schools change their curriculum. Street stands pop up on every corner.',
+      'Nobody knows yet who is behind it.',
+      'You are the Prime Minister. You have time. But not much.',
+    ],
+    skip: 'Skip',
+  },
   menu: { newGame: 'New game', continue: 'Continue', language: 'עברית' },
   clock: { day: 'Day {{day}}', paused: 'Paused', pause: 'Pause', play: 'Play' },
   map: {

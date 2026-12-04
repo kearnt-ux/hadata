@@ -7,7 +7,7 @@ import { lang, setLanguage } from '@/i18n';
 import { game } from '@/lib/game';
 import { colors, fonts } from '@/theme';
 
-/** Title screen. (Story crawl, tutorial and difficulty choice come in later steps.) */
+/** Title screen. New game opens the story crawl, then the map. (Tutorial and difficulty choice come in later steps.) */
 export default function Title() {
   const { t } = useTranslation();
   return (
@@ -25,7 +25,7 @@ export default function Title() {
         style={styles.play}
         onPress={() => {
           game.start();
-          router.push('/game');
+          router.push('/crawl');
         }}
       >
         <Text style={styles.playText}>{t('menu.newGame')}</Text>
