@@ -8,7 +8,11 @@ import { ForceShape } from '@/components/ForceSymbol';
 import { FORCES } from '@/data/forces';
 import { useGame } from '@/lib/game';
 import { forceName, forceTactic, regionName } from '@/lib/names';
-import { hadataGrowth } from '@/sim/engine';
+import { POLICIES, type Policy } from '@/data/policies';
+import type { RegionId } from '@/data/regions';
+import { lang } from '@/i18n';
+import { game } from '@/lib/game';
+import { effectiveness, hadataGrowth, isEnacted } from '@/sim/engine';
 import { colors, fonts, hadataColor } from '@/theme';
 
 /** Region dashboard: live bars for hadata, ignorance, mood, each force, and active policies. */
@@ -18,7 +22,7 @@ export default function RegionScreen() {
   const { state } = useGame();
   const r = state.regions.find((x) => x.id === id);
   if (!r) return null;
-  const growth = hadataGrowth(r);
+  const growth = hadataGrowth(r, state.enacted, state.day);
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
@@ -33,7 +37,7 @@ export default function RegionScreen() {
         note={t('region.trend', { sign: growth >= 0 ? '+' : '', value: growth.toFixed(2) })}
       />
       <Bar label={t('region.ignorance')} value={r.ignorance} />
-      <Bar label={t('region.mood')} value={r.mood} good />
+      <Bar label={t('region.mood')} value={r.mood} good note={t('region.effect', { pct: Math.round(effectiveness(r) * 100) })} />
 
       <Text style={styles.section}>{t('region.forces')}</Text>
       {FORCES.map((f) =>
@@ -56,8 +60,11 @@ export default function RegionScreen() {
         ),
       )}
 
-      <Text style={styles.section}>{t('region.policies')}</Text>
-      <Text style={styles.empty}>{t('region.noPolicies')}</Text>
+      <Text style={styles.section}>{t('policy.title')}</Text>
+      <Text style={styles.empty}>{t('policy.hint')}</Text>
+      {POLICIES.map((p) => (
+        <PolicyCard key={p.id} policy={p} region={r.id} />
+      ))}
 
       <Pressable style={styles.close} onPress={() => router.back()}>
         <Text style={styles.closeText}>{t('region.close')}</Text>
@@ -66,7 +73,73 @@ export default function RegionScreen() {
   );
 }
 
+/** One policy: what it does, its catch, and a button to enact it (or what it has done so far). */
+function PolicyCard({ policy: p, region }: { policy: Policy; region: RegionId }) {
+  const { t } = useTranslation();
+  const { state } = useGame();
+  const l = lang();
+  const national = p.scope === 'national';
+  const owned = isEnacted(state, p.id, national ? null : region);
+  const entry = state.enacted.find((e) => e.policy === p.id && (national || e.region === region));
+  const impact = Math.round(entry?.impact[region] ?? 0);
+  const missing = state.budget < p.cost.budget ? t('policy.missingBudget') : state.pc < p.cost.pc ? t('policy.missingPc') : null;
+  const force = { transparency: 'money', coreCurriculum: 'politics', banGroups: 'schools', restrictStands: 'street' }[p.id as string];
+  const impactText =
+    p.id === 'libraries' || p.id === 'science'
+      ? t('policy.impactIgnorance', { n: impact })
+      : p.id === 'arts'
+        ? t('policy.impactMood', { n: impact })
+        : force
+          ? t('policy.impactForce', { n: impact, force: state.revealed[force as keyof typeof state.revealed] ? forceName(force) : t('region.unknownForce') })
+          : null;
+  const cost = [p.cost.budget ? `${t('res.budget')} ${p.cost.budget}` : null, p.cost.pc ? `${t('res.pc')} ${p.cost.pc}` : null].filter(Boolean).join(' · ');
+
+  return (
+    <View style={[styles.card, owned && styles.cardOwned]}>
+      <Text style={styles.cardTag}>
+        {t(`policy.kind.${p.kind}`)}
+        {national ? ` · ${t('policy.national')}` : ''}
+      </Text>
+      <Text style={styles.cardName}>{p.name[l]}</Text>
+      <Text style={styles.cardDoes}>{p.does[l]}</Text>
+      <Text style={styles.cardRisk}>{t('policy.risk', { text: p.risk[l] })}</Text>
+      {owned ? (
+        <View style={styles.ownedRow}>
+          <Text style={[styles.badge, entry?.backfired && styles.badgeBad]}>{entry?.backfired ? t('policy.backfired') : t('policy.active')}</Text>
+          {impactText && impact > 0 ? <Text style={styles.impact}>{impactText}</Text> : null}
+        </View>
+      ) : (
+        <Pressable
+          disabled={!!missing}
+          onPress={() => game.buy(p.id, region)}
+          style={({ pressed }) => [styles.buy, missing && styles.buyOff, pressed && styles.buyPressed]}
+        >
+          <Text style={[styles.buyText, missing && styles.buyTextOff]}>{missing ?? `${t('policy.buy')} · ${cost}`}</Text>
+          {missing ? <Text style={styles.buyCost}>{cost}</Text> : null}
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  card: { backgroundColor: colors.paper, padding: 12, marginBottom: 10, borderRadius: 2, borderWidth: 2, borderColor: colors.ink },
+  cardOwned: { backgroundColor: colors.paperDim },
+  cardTag: { fontFamily: fonts.hand, fontSize: 18, color: colors.deep, textAlign: 'left' },
+  cardName: { fontFamily: fonts.title, fontSize: 17, color: colors.ink, textAlign: 'left' },
+  cardDoes: { fontFamily: fonts.serif, fontSize: 14, color: colors.ink, textAlign: 'left', marginTop: 4 },
+  cardRisk: { fontFamily: fonts.serif, fontSize: 13, color: colors.deep, textAlign: 'left', marginTop: 2 },
+  ownedRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8, flexWrap: 'wrap' },
+  badge: { fontFamily: fonts.title, fontSize: 14, color: colors.paper, backgroundColor: colors.ink, paddingHorizontal: 10, paddingVertical: 3, borderRadius: 2 },
+  badgeBad: { backgroundColor: colors.signal },
+  impact: { fontFamily: fonts.serifBold, fontSize: 14, color: colors.ink },
+  buy: { marginTop: 8, backgroundColor: colors.deep, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 2, alignItems: 'center' },
+  buyOff: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.deep },
+  buyPressed: { opacity: 0.7 },
+  buyText: { fontFamily: fonts.title, fontSize: 15, color: colors.paper },
+  buyTextOff: { color: colors.deep },
+  buyCost: { fontFamily: fonts.serif, fontSize: 12, color: colors.deep },
+
   screen: { flex: 1, backgroundColor: colors.oxblood },
   content: { padding: 20, paddingBottom: 40 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 16 },

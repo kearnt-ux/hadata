@@ -30,7 +30,7 @@ the HADATA project thread (Dec 4 2026); key rules below.
 1. App shell — DONE in code (Dec 4 2026): title screen, tappable SVG map with 5 regions colored by
    hadata, region dashboard (hadata/ignorance/mood/4 force bars/policies), real-time clock
    (pause/1x/2x/4x), "What happened" messages, auto-reveal of forces, Hebrew/English + RTL.
-2. Core loop: budget + PC, 5–8 policies (brief 13b), one force, "why" explanations.
+2. Core loop — DONE (Dec 4 2026): budget + PC, all 8 starter policies (data/policies.ts, strengths in sim/config.ts), backfire on bans/stands, media fund reveals forces, periodic "what this policy did" reports. Kept all 4 forces active (they already existed in step 1). Opening crawl (app/crawl.tsx) added early at Kearn's request; app defaults to Hebrew.
 3. All four forces + backfire + events. 4. Win/lose, difficulty, summary. 5. Full tree + tuning.
 6. Polish (crawl, tutorial, end art, sound, share, best runs). 7. Closed beta, name swap, unlock.
 

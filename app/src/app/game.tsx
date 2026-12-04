@@ -6,18 +6,26 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Clock } from '@/components/Clock';
 import { IsraelMap } from '@/components/IsraelMap';
 import { useGame } from '@/lib/game';
-import { forceName, regionName } from '@/lib/names';
+import { forceName, policyName, regionName } from '@/lib/names';
 import { nationalHadata } from '@/sim/engine';
 import type { GameMessage } from '@/sim/types';
 import { colors, fonts, hadataColor } from '@/theme';
 
 /** Turn a sim message into a sentence in the current language. */
 export function useMessageText() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // Hebrew templates write ב{{region}}: "ב" + "הצפון" must read "בצפון".
+  const inName = (id: string) => {
+    const n = regionName(id);
+    return i18n.language === 'he' && n.startsWith('ה') ? n.slice(1) : n;
+  };
   return (m: GameMessage) => {
     const p: Record<string, string | number> = { ...m.params };
-    if (typeof p.region === 'string') p.region = regionName(p.region);
+    if (typeof p.region === 'string') p.region = inName(p.region);
+    if (typeof p.regions === 'string') p.regions = p.regions.split(',').map(inName).join(i18n.language === 'he' ? ' וב' : ' and ');
     if (typeof p.force === 'string') p.force = forceName(p.force);
+    if (typeof p.policy === 'string') p.policy = policyName(p.policy);
+    if (typeof p.why === 'string') p.why = t(p.why);
     return t(m.key, p);
   };
 }
@@ -27,11 +35,19 @@ export default function Game() {
   const { state } = useGame();
   const text = useMessageText();
   const national = nationalHadata(state);
-  const last = state.messages[state.messages.length - 1];
+  const recent = state.messages.slice(-3).reverse();
 
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
       <Clock />
+      <View style={styles.resources}>
+        <Text style={styles.res}>
+          {t('res.budget')} <Text style={styles.resValue}>{Math.floor(state.budget)}</Text>
+        </Text>
+        <Text style={styles.res}>
+          {t('res.pc')} <Text style={styles.resValue}>{Math.floor(state.pc)}</Text>
+        </Text>
+      </View>
       <View style={styles.national}>
         <Text style={styles.nationalLabel}>{t('map.national')}</Text>
         <View style={styles.track}>
@@ -44,9 +60,15 @@ export default function Game() {
       </View>
       <View style={styles.news}>
         <Text style={styles.newsTitle}>{t('msg.title')}</Text>
-        <Text style={styles.newsText} numberOfLines={3}>
-          {last ? text(last) : t('msg.empty')}
-        </Text>
+        {recent.length ? (
+          recent.map((m, i) => (
+            <Text key={`${m.day}-${m.key}-${i}`} style={[styles.newsText, i > 0 && styles.newsOld]} numberOfLines={i === 0 ? 4 : 2}>
+              {text(m)}
+            </Text>
+          ))
+        ) : (
+          <Text style={styles.newsText}>{t('msg.empty')}</Text>
+        )}
         <Text style={styles.hint}>{t('map.hint')}</Text>
       </View>
     </SafeAreaView>
@@ -63,6 +85,10 @@ const styles = StyleSheet.create({
   mapArea: { flex: 1, paddingVertical: 8, alignItems: 'center', justifyContent: 'center' },
   news: { backgroundColor: colors.paper, marginHorizontal: 12, marginBottom: 8, padding: 12, borderRadius: 2, transform: [{ rotate: '-0.6deg' }] },
   newsTitle: { fontFamily: fonts.hand, fontSize: 22, color: colors.deep, textAlign: 'left' },
-  newsText: { fontFamily: fonts.serif, fontSize: 15, color: colors.ink, textAlign: 'left', minHeight: 40 },
+  newsText: { fontFamily: fonts.serif, fontSize: 15, color: colors.ink, textAlign: 'left', marginTop: 2 },
+  newsOld: { fontSize: 13, opacity: 0.6 },
+  resources: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 16, paddingBottom: 6 },
+  res: { fontFamily: fonts.serifBold, fontSize: 15, color: colors.paperDim },
+  resValue: { fontFamily: fonts.title, fontSize: 18, color: colors.paper },
   hint: { fontFamily: fonts.serif, fontSize: 12, color: colors.deep, marginTop: 6, textAlign: 'left', opacity: 0.8 },
 });

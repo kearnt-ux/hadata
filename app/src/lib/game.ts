@@ -2,7 +2,9 @@
 import { useSyncExternalStore } from 'react';
 
 import { CONFIG } from '@/sim/config';
-import { newGame, tick } from '@/sim/engine';
+import type { PolicyId } from '@/data/policies';
+import type { RegionId } from '@/data/regions';
+import { enact, newGame, tick } from '@/sim/engine';
 import type { GameState } from '@/sim/types';
 
 type Speed = (typeof CONFIG.speeds)[number];
@@ -48,6 +50,15 @@ export const game = {
   },
   resume() {
     restartTimer();
+  },
+  /** Buy a policy. Returns an error code if it could not be bought. */
+  buy(policy: PolicyId, region: RegionId) {
+    const r = enact(state, policy, region);
+    if (!r.error) {
+      state = r.state;
+      emit();
+    }
+    return r.error;
   },
 };
 
