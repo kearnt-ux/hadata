@@ -37,7 +37,7 @@ export default function RootLayout() {
         <Stack.Screen name="index" />
         <Stack.Screen name="crawl" options={{ animation: 'fade' }} />
         <Stack.Screen name="game" options={{ animation: 'fade' }} />
-        <Stack.Screen name="region/[id]" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.75, 1], sheetGrabberVisible: true, contentStyle: { backgroundColor: colors.oxblood } }} />
+        <Stack.Screen name="region/[id]" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.75, 1], sheetGrabberVisible: true, contentStyle: { backgroundColor: colors.sea } }} />
       </Stack>
     </>
   );

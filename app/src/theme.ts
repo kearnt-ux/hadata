@@ -7,7 +7,19 @@ export const colors = {
   paper: '#F3E9DC',
   paperDim: '#D9CBB8',
   faint: 'rgba(243,233,220,0.12)',
+  // Second palette (Kearn, Dec 5: "only red is too much"): red stays for danger, the rest gets colour.
+  sea: '#13304A', // game background: the sea around the map
+  seaLight: '#24506F',
+  teal: '#2A9D8F', // secular / healthy
+  green: '#7FB069', // good things (mood)
+  gold: '#E9B949', // budget
+  sky: '#7CB7E8', // political capital
+  orange: '#E07A3F', // ignorance / warning
+  violet: '#9A7FC6', // laws
 };
+
+/** One colour per policy type, used on tags and buttons. */
+export const kindColors = { education: '#2F7FB8', culture: '#3E9B6E', media: '#C98A1B', law: '#7A5BA8' } as const;
 
 export const fonts = {
   title: 'Heebo_900Black',
@@ -16,12 +28,14 @@ export const fonts = {
   hand: 'AmaticSC_700Bold',
 };
 
-/** Map fill for a hadata level 0..100: pale paper -> signal red -> deep red -> oxblood. */
+/** Map fill for a hadata level 0..100: secular teal -> sand -> orange -> signal red -> oxblood. */
 const STOPS: [number, [number, number, number]][] = [
-  [0, [0xf3, 0xe9, 0xdc]],
-  [25, [0xe8, 0x9a, 0x8a]],
-  [50, [0xd1, 0x2b, 0x2b]],
-  [75, [0x8e, 0x1b, 0x1b]],
+  [0, [0x3f, 0xb0, 0x9c]],
+  [20, [0xa8, 0xd0, 0x8d]],
+  [35, [0xf0, 0xd3, 0x7a]],
+  [50, [0xe8, 0x8a, 0x3c]],
+  [65, [0xd1, 0x2b, 0x2b]],
+  [82, [0x8e, 0x1b, 0x1b]],
   [100, [0x4a, 0x0a, 0x0f]],
 ];
 
@@ -41,5 +55,5 @@ export function hadataColor(level: number): string {
 
 /** Dark text on light regions, light text on dark ones. */
 export function labelColor(level: number): string {
-  return level < 45 ? colors.ink : colors.paper;
+  return level < 58 ? colors.ink : colors.paper;
 }

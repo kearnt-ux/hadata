@@ -3,9 +3,9 @@ import { StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '@/theme';
 
 /** A labelled 0..100 bar. `good` = high is good for the player (mood), else high is bad. */
-export function Bar({ label, value, good = false, note, hideValue = false }: { label: string; value: number; good?: boolean; note?: string; hideValue?: boolean }) {
+export function Bar({ label, value, good = false, note, hideValue = false, color }: { label: string; value: number; good?: boolean; note?: string; hideValue?: boolean; color?: string }) {
   const v = Math.max(0, Math.min(100, value));
-  const fill = good ? (v > 50 ? colors.paper : colors.paperDim) : v > 60 ? colors.oxblood : v > 30 ? colors.deep : colors.signal;
+  const fill = color ?? (good ? (v > 50 ? colors.green : colors.gold) : v > 60 ? colors.signal : v > 30 ? colors.orange : colors.gold);
   return (
     <View style={styles.row}>
       <View style={styles.head}>

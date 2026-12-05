@@ -13,7 +13,7 @@ import type { RegionId } from '@/data/regions';
 import { lang } from '@/i18n';
 import { game } from '@/lib/game';
 import { effectiveness, hadataGrowth, isEnacted } from '@/sim/engine';
-import { colors, fonts, hadataColor } from '@/theme';
+import { colors, fonts, hadataColor, kindColors } from '@/theme';
 
 /** Region dashboard: live bars for hadata, ignorance, mood, each force, and active policies. */
 export default function RegionScreen() {
@@ -36,7 +36,7 @@ export default function RegionScreen() {
         value={r.hadata}
         note={t('region.trend', { sign: growth >= 0 ? '+' : '', value: growth.toFixed(2) })}
       />
-      <Bar label={t('region.ignorance')} value={r.ignorance} />
+      <Bar label={t('region.ignorance')} value={r.ignorance} color={colors.orange} />
       <Bar label={t('region.mood')} value={r.mood} good note={t('region.effect', { pct: Math.round(effectiveness(r) * 100) })} />
 
       <Text style={styles.section}>{t('region.forces')}</Text>
@@ -96,7 +96,8 @@ function PolicyCard({ policy: p, region }: { policy: Policy; region: RegionId })
 
   return (
     <View style={[styles.card, owned && styles.cardOwned]}>
-      <Text style={styles.cardTag}>
+      <View style={[styles.stripe, { backgroundColor: kindColors[p.kind] }]} />
+      <Text style={[styles.cardTag, { color: kindColors[p.kind] }]}>
         {t(`policy.kind.${p.kind}`)}
         {national ? ` · ${t('policy.national')}` : ''}
       </Text>
@@ -112,7 +113,7 @@ function PolicyCard({ policy: p, region }: { policy: Policy; region: RegionId })
         <Pressable
           disabled={!!missing}
           onPress={() => game.buy(p.id, region)}
-          style={({ pressed }) => [styles.buy, missing && styles.buyOff, pressed && styles.buyPressed]}
+          style={({ pressed }) => [styles.buy, { backgroundColor: kindColors[p.kind] }, missing && styles.buyOff, pressed && styles.buyPressed]}
         >
           <Text style={[styles.buyText, missing && styles.buyTextOff]}>{missing ?? `${t('policy.buy')} · ${cost}`}</Text>
           {missing ? <Text style={styles.buyCost}>{cost}</Text> : null}
@@ -123,7 +124,8 @@ function PolicyCard({ policy: p, region }: { policy: Policy; region: RegionId })
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.paper, padding: 12, marginBottom: 10, borderRadius: 2, borderWidth: 2, borderColor: colors.ink },
+  stripe: { position: 'absolute', top: 0, bottom: 0, start: 0, width: 6 },
+  card: { backgroundColor: colors.paper, padding: 12, paddingLeft: 16, overflow: 'hidden', marginBottom: 10, borderRadius: 2, borderWidth: 2, borderColor: colors.ink },
   cardOwned: { backgroundColor: colors.paperDim },
   cardTag: { fontFamily: fonts.hand, fontSize: 18, color: colors.deep, textAlign: 'left' },
   cardName: { fontFamily: fonts.title, fontSize: 17, color: colors.ink, textAlign: 'left' },
@@ -134,13 +136,13 @@ const styles = StyleSheet.create({
   badgeBad: { backgroundColor: colors.signal },
   impact: { fontFamily: fonts.serifBold, fontSize: 14, color: colors.ink },
   buy: { marginTop: 8, backgroundColor: colors.deep, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 2, alignItems: 'center' },
-  buyOff: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.deep },
+  buyOff: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.paperDim },
   buyPressed: { opacity: 0.7 },
   buyText: { fontFamily: fonts.title, fontSize: 15, color: colors.paper },
-  buyTextOff: { color: colors.deep },
+  buyTextOff: { color: '#8A7B6A' },
   buyCost: { fontFamily: fonts.serif, fontSize: 12, color: colors.deep },
 
-  screen: { flex: 1, backgroundColor: colors.oxblood },
+  screen: { flex: 1, backgroundColor: colors.sea },
   content: { padding: 20, paddingBottom: 40 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 16 },
   swatch: { width: 28, height: 28, borderWidth: 2, borderColor: colors.paper },

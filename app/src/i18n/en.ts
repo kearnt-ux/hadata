@@ -30,6 +30,19 @@ const en: typeof he = {
     impactForce: 'So far: {{force}} -{{n}}',
     kind: { education: 'Education', culture: 'Culture', media: 'Media', law: 'Law' },
   },
+  help: {
+    title: 'How to play',
+    button: 'How to play?',
+    close: "Got it, let's go",
+    sections: [
+      { title: 'Your goal', text: 'You are the Prime Minister. Hadata is spreading across the regions. Push it down to a minimum everywhere, before the country turns religious and overthrows you.' },
+      { title: 'The map', text: 'Each region is coloured by its hadata level: green is secular and safe, yellow and orange are a warning, red is danger. Tap a region to open its dashboard.' },
+      { title: 'Budget and political capital', text: 'At the top of the screen. Budget (gold) pays for programs, political capital (blue) passes laws. Both grow slowly over time, and regions that like you add political capital.' },
+      { title: 'Policies', text: 'Each region dashboard has policies to buy: education, culture, media and laws. Each says what it does and what the risk is. Policies work better where people like you.' },
+      { title: 'The hidden forces', text: 'Four forces push hadata, and at first you do not know who they are. They show themselves over time, or sooner if you fund investigative media. Laws against them can backfire, so choose where.' },
+      { title: 'Time', text: 'The game runs in real time. Pause (II) or speed up (2x, 4x) at any moment. The "What happened" box at the bottom explains why things changed. The ? button always opens this guide.' },
+    ],
+  },
   menu: { newGame: 'New game', continue: 'Continue', language: 'עברית' },
   clock: { day: 'Day {{day}}', paused: 'Paused', pause: 'Pause', play: 'Play' },
   map: {

@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Clock } from '@/components/Clock';
+import { HelpButton, HowToPlay, useFirstTimeHelp } from '@/components/HowToPlay';
 import { IsraelMap } from '@/components/IsraelMap';
 import { useGame } from '@/lib/game';
 import { forceName, policyName, regionName } from '@/lib/names';
@@ -34,18 +35,21 @@ export default function Game() {
   const { t } = useTranslation();
   const { state } = useGame();
   const text = useMessageText();
+  const [help, setHelp] = useFirstTimeHelp();
   const national = nationalHadata(state);
   const recent = state.messages.slice(-3).reverse();
 
   return (
     <SafeAreaView style={styles.screen} edges={['top', 'bottom']}>
       <Clock />
+      <HowToPlay visible={help} onClose={() => setHelp(false)} />
       <View style={styles.resources}>
         <Text style={styles.res}>
-          {t('res.budget')} <Text style={styles.resValue}>{Math.floor(state.budget)}</Text>
+          {t('res.budget')} <Text style={[styles.resValue, { color: colors.gold }]}>{Math.floor(state.budget)}</Text>
         </Text>
+        <HelpButton onPress={() => setHelp(true)} />
         <Text style={styles.res}>
-          {t('res.pc')} <Text style={styles.resValue}>{Math.floor(state.pc)}</Text>
+          {t('res.pc')} <Text style={[styles.resValue, { color: colors.sky }]}>{Math.floor(state.pc)}</Text>
         </Text>
       </View>
       <View style={styles.national}>
@@ -76,7 +80,7 @@ export default function Game() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.ink },
+  screen: { flex: 1, backgroundColor: colors.sea },
   national: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingBottom: 6 },
   nationalLabel: { fontFamily: fonts.serifBold, color: colors.paper, fontSize: 14 },
   track: { flex: 1, height: 10, backgroundColor: colors.faint, borderRadius: 2, overflow: 'hidden' },
@@ -87,7 +91,7 @@ const styles = StyleSheet.create({
   newsTitle: { fontFamily: fonts.hand, fontSize: 22, color: colors.deep, textAlign: 'left' },
   newsText: { fontFamily: fonts.serif, fontSize: 15, color: colors.ink, textAlign: 'left', marginTop: 2 },
   newsOld: { fontSize: 13, opacity: 0.6 },
-  resources: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 16, paddingBottom: 6 },
+  resources: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 6 },
   res: { fontFamily: fonts.serifBold, fontSize: 15, color: colors.paperDim },
   resValue: { fontFamily: fonts.title, fontSize: 18, color: colors.paper },
   hint: { fontFamily: fonts.serif, fontSize: 12, color: colors.deep, marginTop: 6, textAlign: 'left', opacity: 0.8 },

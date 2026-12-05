@@ -6,8 +6,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { colors, fonts } from '@/theme';
 
-/** How long the opening crawl runs before the game starts on its own (brief: under ten seconds). */
-const CRAWL_MS = 9500;
+/** How long the opening crawl runs before the game starts on its own. Kearn (Dec 5): slower so it can be read; Skip is always there. */
+const CRAWL_MS = 30000;
 
 /**
  * Star Wars-style opening crawl, shown when a new game starts.
@@ -71,11 +71,11 @@ export default function Crawl() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.ink },
   stage: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, justifyContent: 'center', alignItems: 'center', overflow: 'hidden' },
-  crawl: { width: '74%', alignItems: 'center' },
+  crawl: { width: '64%', alignItems: 'center' },
   chapter: { fontFamily: fonts.hand, fontSize: 30, color: colors.signal, marginBottom: 4, textAlign: 'center' },
   title: { fontFamily: fonts.title, fontSize: 64, color: colors.signal, marginBottom: 20, textAlign: 'center' },
-  line: { fontFamily: fonts.serifBold, fontSize: 23, lineHeight: 34, color: colors.paper, textAlign: 'center', marginBottom: 16 },
+  line: { fontFamily: fonts.serifBold, fontSize: 21, lineHeight: 31, color: colors.paper, textAlign: 'center', marginBottom: 16 },
   skipRow: { position: 'absolute', bottom: 0, left: 0, right: 0, alignItems: 'center' },
-  skip: { borderWidth: 2, borderColor: colors.paperDim, paddingHorizontal: 22, paddingVertical: 8, borderRadius: 4, marginBottom: 24 },
+  skip: { backgroundColor: colors.ink, borderWidth: 2, borderColor: colors.paperDim, paddingHorizontal: 22, paddingVertical: 8, borderRadius: 4, marginBottom: 24 },
   skipText: { fontFamily: fonts.serifBold, color: colors.paperDim, fontSize: 18 },
 });
