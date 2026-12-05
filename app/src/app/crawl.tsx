@@ -1,3 +1,4 @@
+import { useAudioPlayer } from 'expo-audio';
 import { router } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -19,15 +20,24 @@ export default function Crawl() {
   const { height } = useWindowDimensions();
   const progress = useRef(new Animated.Value(0)).current;
   const done = useRef(false);
+  // Original music made for the crawl (assets/crawl-music.mp3, ~32 s).
+  const music = useAudioPlayer(require('../../assets/crawl-music.mp3'));
 
   const finish = () => {
     if (done.current) return;
     done.current = true;
     progress.stopAnimation();
+    try {
+      music.pause();
+    } catch {}
     router.replace('/game');
   };
 
   useEffect(() => {
+    try {
+      music.volume = 0.8;
+      music.play();
+    } catch {}
     Animated.timing(progress, {
       toValue: 1,
       duration: CRAWL_MS,
@@ -74,8 +84,8 @@ const styles = StyleSheet.create({
   crawl: { width: '64%', alignItems: 'center' },
   chapter: { fontFamily: fonts.hand, fontSize: 30, color: colors.signal, marginBottom: 4, textAlign: 'center' },
   title: { fontFamily: fonts.title, fontSize: 64, color: colors.signal, marginBottom: 20, textAlign: 'center' },
-  line: { fontFamily: fonts.serifBold, fontSize: 21, lineHeight: 31, color: colors.paper, textAlign: 'center', marginBottom: 16 },
+  line: { fontFamily: fonts.bodyBold, fontSize: 21, lineHeight: 31, color: colors.paper, textAlign: 'center', marginBottom: 16 },
   skipRow: { position: 'absolute', bottom: 0, left: 0, right: 0, alignItems: 'center' },
   skip: { backgroundColor: colors.ink, borderWidth: 2, borderColor: colors.paperDim, paddingHorizontal: 22, paddingVertical: 8, borderRadius: 4, marginBottom: 24 },
-  skipText: { fontFamily: fonts.serifBold, color: colors.paperDim, fontSize: 18 },
+  skipText: { fontFamily: fonts.bodyBold, color: colors.paperDim, fontSize: 18 },
 });

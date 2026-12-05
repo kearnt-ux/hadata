@@ -1,6 +1,6 @@
 import { AmaticSC_700Bold } from '@expo-google-fonts/amatic-sc';
 import { FrankRuhlLibre_500Medium, FrankRuhlLibre_800ExtraBold } from '@expo-google-fonts/frank-ruhl-libre';
-import { Heebo_900Black } from '@expo-google-fonts/heebo';
+import { Heebo_500Medium, Heebo_700Bold, Heebo_900Black } from '@expo-google-fonts/heebo';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -15,7 +15,7 @@ import { colors } from '@/theme';
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({ Heebo_900Black, FrankRuhlLibre_500Medium, FrankRuhlLibre_800ExtraBold, AmaticSC_700Bold });
+  const [fontsLoaded] = useFonts({ Heebo_500Medium, Heebo_700Bold, Heebo_900Black, FrankRuhlLibre_500Medium, FrankRuhlLibre_800ExtraBold, AmaticSC_700Bold });
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function RootLayout() {
         <Stack.Screen name="index" />
         <Stack.Screen name="crawl" options={{ animation: 'fade' }} />
         <Stack.Screen name="game" options={{ animation: 'fade' }} />
-        <Stack.Screen name="region/[id]" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.75, 1], sheetGrabberVisible: true, contentStyle: { backgroundColor: colors.sea } }} />
+        <Stack.Screen name="region/[id]" options={{ presentation: 'formSheet', sheetAllowedDetents: [0.75, 1], sheetGrabberVisible: true, contentStyle: { backgroundColor: '#14202B' } }} />
       </Stack>
     </>
   );

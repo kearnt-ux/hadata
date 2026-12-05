@@ -80,19 +80,19 @@ export default function Game() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.sea },
+  screen: { flex: 1, backgroundColor: '#0F1418' },
   national: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, paddingBottom: 6 },
-  nationalLabel: { fontFamily: fonts.serifBold, color: colors.paper, fontSize: 14 },
+  nationalLabel: { fontFamily: fonts.bodyBold, color: colors.paper, fontSize: 15 },
   track: { flex: 1, height: 10, backgroundColor: colors.faint, borderRadius: 2, overflow: 'hidden' },
   fill: { height: '100%' },
   nationalValue: { fontFamily: fonts.title, color: colors.paper, fontSize: 16, minWidth: 40, textAlign: 'right' },
   mapArea: { flex: 1, paddingVertical: 8, alignItems: 'center', justifyContent: 'center' },
   news: { backgroundColor: colors.paper, marginHorizontal: 12, marginBottom: 8, padding: 12, borderRadius: 2, transform: [{ rotate: '-0.6deg' }] },
-  newsTitle: { fontFamily: fonts.hand, fontSize: 22, color: colors.deep, textAlign: 'left' },
-  newsText: { fontFamily: fonts.serif, fontSize: 15, color: colors.ink, textAlign: 'left', marginTop: 2 },
-  newsOld: { fontSize: 13, opacity: 0.6 },
+  newsTitle: { fontFamily: fonts.title, fontSize: 17, color: colors.deep, textAlign: 'left' },
+  newsText: { fontFamily: fonts.body, fontSize: 16, lineHeight: 22, color: colors.ink, textAlign: 'left', marginTop: 2 },
+  newsOld: { fontSize: 14, opacity: 0.6 },
   resources: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 6 },
-  res: { fontFamily: fonts.serifBold, fontSize: 15, color: colors.paperDim },
+  res: { fontFamily: fonts.bodyBold, fontSize: 16, color: colors.paperDim },
   resValue: { fontFamily: fonts.title, fontSize: 18, color: colors.paper },
-  hint: { fontFamily: fonts.serif, fontSize: 12, color: colors.deep, marginTop: 6, textAlign: 'left', opacity: 0.8 },
+  hint: { fontFamily: fonts.body, fontSize: 14, color: colors.deep, marginTop: 6, textAlign: 'left', opacity: 0.8 },
 });

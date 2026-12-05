@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
   num: { fontFamily: fonts.title, fontSize: 15, color: colors.paper },
   flex: { flex: 1 },
   sTitle: { fontFamily: fonts.title, fontSize: 17, color: colors.ink, textAlign: 'left' },
-  sText: { fontFamily: fonts.serif, fontSize: 15, lineHeight: 21, color: colors.ink, textAlign: 'left' },
+  sText: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: colors.ink, textAlign: 'left' },
   close: { marginTop: 8, backgroundColor: colors.teal, paddingVertical: 12, borderRadius: 4, alignItems: 'center' },
   closeText: { fontFamily: fonts.title, fontSize: 18, color: colors.paper },
   helpBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: colors.gold, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.ink },

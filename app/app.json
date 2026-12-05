@@ -2,7 +2,7 @@
   "expo": {
     "name": "הדתה",
     "slug": "hadata",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "scheme": "hadata",
@@ -58,7 +58,8 @@
           }
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-audio"
     ],
     "extra": {
       "supportsRTL": true,

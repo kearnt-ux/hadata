@@ -27,4 +27,14 @@ export const forceTactics: Record<string, Bilingual> = {
   street: { he: 'דוכנים בפינות רחוב ודלת לדלת', en: 'Street-corner stands and door-to-door outreach' },
 };
 
+// City labels on the map.
+export const cityNames: Record<string, Bilingual> = {
+  telaviv: { he: 'תל אביב', en: 'Tel Aviv' },
+  haifa: { he: 'חיפה', en: 'Haifa' },
+  jerusalem: { he: 'ירושלים', en: 'Jerusalem' },
+  beersheba: { he: 'באר שבע', en: 'Beersheba' },
+  eilat: { he: 'אילת', en: 'Eilat' },
+  tiberias: { he: 'טבריה', en: 'Tiberias' },
+};
+
 export const countryName: Bilingual = { he: 'ישראל', en: 'Israel' };

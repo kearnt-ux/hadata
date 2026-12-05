@@ -26,6 +26,9 @@ export const fonts = {
   serif: 'FrankRuhlLibre_500Medium',
   serifBold: 'FrankRuhlLibre_800ExtraBold',
   hand: 'AmaticSC_700Bold',
+  // Clear, readable sans for everything the player has to read (Kearn, Dec 5: text too small/unclear).
+  body: 'Heebo_500Medium',
+  bodyBold: 'Heebo_700Bold',
 };
 
 /** Map fill for a hadata level 0..100: secular teal -> sand -> orange -> signal red -> oxblood. */

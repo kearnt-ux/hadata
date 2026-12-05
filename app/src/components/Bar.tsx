@@ -23,9 +23,9 @@ export function Bar({ label, value, good = false, note, hideValue = false, color
 const styles = StyleSheet.create({
   row: { marginBottom: 12 },
   head: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 },
-  label: { fontFamily: fonts.serifBold, fontSize: 15, color: colors.paper },
-  value: { fontFamily: fonts.title, fontSize: 15, color: colors.paper },
+  label: { fontFamily: fonts.bodyBold, fontSize: 17, color: colors.paper },
+  value: { fontFamily: fonts.title, fontSize: 17, color: colors.paper },
   track: { height: 12, backgroundColor: colors.faint, borderRadius: 2, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(243,233,220,0.3)' },
   fill: { height: '100%' },
-  note: { fontFamily: fonts.hand, fontSize: 18, color: colors.paperDim, marginTop: 2, textAlign: 'left' },
+  note: { fontFamily: fonts.body, fontSize: 14, color: colors.paperDim, marginTop: 2, textAlign: 'left' },
 });

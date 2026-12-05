@@ -73,3 +73,44 @@ export function regionPath(id: RegionId): string {
     return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
   }).join(' ') + ' Z';
 }
+
+// ---- Map decoration (not gameplay) ----
+
+/** The sea: everything west of this coastline line (top-left corner -> coast -> left edge). */
+const COAST: Pt[] = [
+  [35.1, 33.45], [35.1, 33.09], [35.09, 33.0], AKKO, [35.03, 32.84], [34.96, 32.83], [34.95, 32.72], [34.9, 32.55],
+  [34.88, 32.42], [34.84, 32.33], [34.76, 32.08], [34.68, 31.9], [34.62, 31.75], [34.55, 31.62], [34.5, 31.5],
+  [34.37, 31.3], [34.25, 31.22], [34.1, 31.16],
+];
+export function seaPath(): string {
+  const pts = COAST.map(project);
+  const ly = pts[pts.length - 1][1];
+  return `M-20 -20 L${pts[0][0].toFixed(1)} -20 ` + pts.map(([x, y]) => `L${x.toFixed(1)} ${y.toFixed(1)}`).join(' ') + ` L-20 ${ly.toFixed(1)} Z`;
+}
+
+/** Gulf at the southern tip. */
+export function gulfPath(): string {
+  const pts: Pt[] = [[34.93, 29.52], [34.98, 29.55], [35.0, 29.4], [34.86, 29.0], [34.7, 29.0], [34.9, 29.5]];
+  return pts.map((p, i) => { const [x, y] = project(p); return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`; }).join(' ') + ' Z';
+}
+
+/** Lakes, as ellipses: centre, radius in degrees. */
+export const LAKES: { c: Pt; rx: number; ry: number }[] = [
+  { c: [35.59, 32.82], rx: 0.055, ry: 0.1 }, // the lake in the north
+  { c: [35.49, 31.45], rx: 0.07, ry: 0.3 }, // the salt sea
+];
+
+/** City dots. Their names live in names.ts (cityNames). */
+export const CITIES: { id: string; at: Pt; capital?: boolean; anchor?: 'start' | 'end' }[] = [
+  { id: 'telaviv', at: [34.78, 32.08], anchor: 'end' },
+  { id: 'haifa', at: [34.99, 32.8], anchor: 'end' },
+  { id: 'jerusalem', at: [35.21, 31.77], capital: true, anchor: 'start' },
+  { id: 'beersheba', at: [34.79, 31.25], anchor: 'start' },
+  { id: 'eilat', at: [34.95, 29.56], anchor: 'start' },
+  { id: 'tiberias', at: [35.53, 32.79], anchor: 'end' },
+];
+
+/** Grid lines every this many degrees, like a survey map. */
+export const GRID_STEP = 0.5;
+export const LON_RANGE: [number, number] = [34.0, 36.0];
+export const LAT_RANGE: [number, number] = [29.0, 33.5];
