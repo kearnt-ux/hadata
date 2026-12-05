@@ -22,8 +22,8 @@ export default function Title() {
         </Pressable>
       </View>
       <View style={styles.center}>
-        {/* Kearn's poster (Dec 5): it already carries the title and tagline. */}
-        <Image source={require('../../assets/poster.jpg')} style={styles.poster} resizeMode="contain" accessibilityLabel={t('appName')} />
+        {/* Kearn's posters (Dec 5), Hebrew or English by language: they already carry the title and tagline. */}
+        <Image source={lang() === 'he' ? require('../../assets/poster-he.jpg') : require('../../assets/poster.jpg')} style={styles.poster} resizeMode="contain" accessibilityLabel={t('appName')} />
       </View>
       <HowToPlay visible={help} onClose={() => setHelp(false)} />
       <Pressable style={styles.howBtn} onPress={() => setHelp(true)}>
