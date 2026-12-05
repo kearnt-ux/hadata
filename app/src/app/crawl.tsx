@@ -1,4 +1,3 @@
-import { useAudioPlayer } from 'expo-audio';
 import { router } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -21,7 +20,8 @@ export default function Crawl() {
   const progress = useRef(new Animated.Value(0)).current;
   const done = useRef(false);
   // Original music made for the crawl (assets/crawl-music.mp3, ~32 s).
-  const music = useAudioPlayer(require('../../assets/crawl-music.mp3'));
+  // v0.1 binary has no audio module: music comes with the v0.2.0 APK.
+  const music = { pause() {}, play() {}, volume: 1 };
 
   const finish = () => {
     if (done.current) return;
